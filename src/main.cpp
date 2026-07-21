@@ -10,10 +10,12 @@
 #include "Menu.h"
 #include "Buzzer.h"
 #include "Button.h"
+#include "WebController.h"
 #include <LiquidCrystal_I2C.h>
 WiFiManager wifi; Clock clk; DHTSensor dht; MaxSensor pulse;
 BaoThuc bt; Timer tmr; Stopwatch sw; Menu menu; Buzzer bz(0);Button btn(33);
 LiquidCrystal_I2C lcd(0x27, 16, 2);
+WebController web(80);
 void Task_Sensor(void *p) {
     uint32_t lastDHTRead = 0;
     for(;;) {
@@ -122,6 +124,7 @@ void Task_UI(void *p) {
 
             //  IN RA serial
             if (uiTick >= 2) {
+                web.broadcastStatus();// THÊM DÒNG NÀY (Bắn dữ liệu lên điện thoại mỗi 1 giây):
             if (alerts != "") { Serial.print("[CANH BAO] "); Serial.println(alerts); }
             switch(currentMode) {
                 case 0:  
@@ -163,7 +166,10 @@ void setup() {
     lcd.print(" DANG KHOI DONG");
     delay(1500);      
     lcd.clear();
-    wifi.connect("Cá con", "muamangdee");
+    wifi.connect("Soc", "soc102012");
+    Serial.print("\n=> WI-FI DA KET NOI! IP CUA ESP32 LA: ");
+    Serial.println(WiFi.localIP());
+    web.begin(&menu, &bt, &tmr, &sw, &clk);
     clk.syncNTP();
     dht.begin();
     pulse.begin();

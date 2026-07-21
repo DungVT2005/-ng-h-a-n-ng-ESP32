@@ -1,35 +1,89 @@
-1.1. Lý do chọn đề tài
-Trong thời đại công nghệ phát triển mạnh mẽ, các thiết bị điện tử thông minh ngày càng được ứng dụng rộng rãi trong đời sống Trong đời sống hằng ngày, việc theo dõi thời gian và quản lý các hoạt động cá nhân là rất quan trọng. Các thiết bị đồng hồ hiện đại không chỉ hiển thị thời gian mà còn tích hợp nhiều chức năng hỗ trợ như báo thức, đếm giờ, bấm giờ và theo dõi các chỉ số sức khỏe. Việc xây dựng một hệ thống đồng hồ đa năng dựa trên vi điều khiển đòi hỏi phải thiết kế cả phần cứng và phần mềm để các chức năng hoạt động chính xác và ổn định.
-Bên cạnh đó, sự phát triển của các vi điều khiển như ESP32 giúp việc xây dựng các hệ thống nhúng trở nên dễ dàng và linh hoạt hơn. ESP32 có nhiều ưu điểm như hiệu năng cao, tích hợp WiFi/Bluetooth, nhiều chân GPIO và hỗ trợ nhiều giao thức giao tiếp như I2C, SPI, UART.
-Xuất phát từ nhu cầu thực tế cũng như mong muốn vận dụng các kiến thức đã học về vi điều khiển, cảm biến và lập trình hệ thống nhúng, đề tài “Thiết kế và xây dựng đồng hồ đa năng” được lựa chọn. Thông qua đề tài này, một thiết bị có khả năng hiển thị thời gian và tích hợp nhiều chức năng tiện ích sẽ được xây dựng và thử nghiệm.
-1.2. Mục tiêu đề tài
-Mục tiêu chính của đề tài là thiết kế và xây dựng một hệ thống đồng hồ đa năng dựa trên vi điều khiển ESP32 với các chức năng cơ bản sau:
-•	Hiển thị thời gian thực (giờ, phút, giây).
-•	Chức năng báo thức (Alarm).
-•	Chức năng đếm giờ (Timer).
-•	Chức năng bấm giờ (Stopwatch).
-•	Đo nhiệt độ và độ ẩm môi trường bằng cảm biến.
-•	Đo nhịp tim bằng cảm biến sinh học.
-•	Hiển thị dữ liệu và trạng thái hoạt động của hệ thống
-•	Đưa ra cảnh báo cho người dùng.	
+# ⌚ ESP32 Multifunctional Smart Clock (Đồng Hồ Đa Năng ESP32)
 
-Ngoài ra, đề tài còn giúp:
-•	Rèn luyện kỹ năng lập trình vi điều khiển.
-•	Tìm hiểu cách giao tiếp với các cảm biến.
-•	Xây dựng một hệ thống nhúng hoàn chỉnh từ phần cứng đến phần mềm.
-1.3. Phạm vi thực hiện
-•	Đề tài tập trung vào việc thiết kế và xây dựng một hệ thống đồng hồ đa năng với các chức năng cơ bản. Phạm vi thực hiện bao gồm:
-•	Sử dụng ESP32 làm bộ điều khiển trung tâm.
-•	Ngôn ngữ C++
-•	Kết nối các cảm biến như cảm biến nhiệt độ và cảm biến nhịp tim.
-•	Lập trình các chức năng hiển thị thời gian, báo thức, bấm giờ và đếm giờ.
-•	Hiển thị thông tin hệ thống trên máy tính hoặc thiết bị hiển thị.
-•	Đề tài chủ yếu tập trung vào mô hình thử nghiệm và nguyên lý hoạt động, chưa đi sâu vào tối ưu hóa phần cứng, thiết kế vỏ sản phẩm hoặc sản xuất thương mại.
-1.4. Phương pháp thực hiện
-Để thực hiện đề tài, các phương pháp sau được sử dụng:
-•	Nghiên cứu tài liệu: tìm hiểu về ESP32, các cảm biến sử dụng và các giao thức giao tiếp.
-•	Thiết kế hệ thống: xây dựng sơ đồ kết nối giữa vi điều khiển và các thiết 
-bị ngoại vi.
-•	Lập trình hệ thống: sử dụng môi trường lập trình  để viết chương trình điều khiển.
-•	Sử dụng các cảm biến đo nhiệt độ , độ ẩm , nhịp tim (max30102, DHT11)
-•	Thử nghiệm và kiểm tra: kiểm tra từng chức năng của hệ thống, hiệu chỉnh chương trình để đảm bảo hoạt động ổn định.
+Hệ thống đồng hồ thông minh đa chức năng phát triển trên nền tảng vi điều khiển **ESP32**. Dự án kết hợp theo dõi thời gian thực (đồng bộ NTP), đo các thông số môi trường/sức khỏe (Nhiệt độ, Độ ẩm, Nhịp tim) và tích hợp **Web Server & WebSockets** cho phép giám sát và điều khiển từ xa qua điện thoại/máy tính với độ trễ siêu thấp (<20ms).
+
+---
+
+## 🛠️ Phần cứng sử dụng
+
+| Linh kiện | Vai trò / Chức năng | Giao tiếp / Chân kết nối |
+| :--- | :--- | :--- |
+| **ESP32 Development Board** | Bộ xử lý trung tâm (Dual-core FreeRTOS) | Wi-Fi / I2C / GPIO |
+| **Màn hình LCD 16x2** | Hiển thị thông số thời gian thực | I2C (SDA: 21, SCL: 22) |
+| **Cảm biến DHT22** | Đo nhiệt độ & độ ẩm không khí | GPIO 4 |
+| **Cảm biến MAX30102** | Đo nhịp tim (BPM) & SPO2 | I2C (SDA: 21, SCL: 22) |
+| **Còi chủ động (Buzzer)** | Phát âm thanh báo thức / hết giờ Timer | GPIO 25 |
+| **Nút bấm vật lý (Button)** | Chuyển chế độ hiển thị / Tắt chuông | GPIO 33 |
+
+---
+
+## ✨ Các chức năng chính (6 Chế độ hiển thị)
+
+Hệ thống hỗ trợ 6 chế độ hoạt động (Modes), chuyển đổi linh hoạt qua nút bấm vật lý, lệnh Serial hoặc giao diện Web:
+
+*   **Mode 0 (Clock):** Hiển thị giờ, phút, giây và ngày/tháng/năm thực tế (Tự động đồng bộ qua máy chủ thời gian NTP).
+*   **Mode 1 (Alarm):** Cài đặt và chờ báo thức theo giờ/phút (`HH:MM`). Phát âm thanh cảnh báo khi đến giờ.
+*   **Mode 2 (Timer):** Hẹn giờ đếm ngược theo số phút. Tự động báo chuông và hiển thị cảnh báo khi đếm về `00:00:00`.
+*   **Mode 3 (Stopwatch):** Đồng hồ bấm giờ thể thao (Bắt đầu / Dừng / Reset).
+*   **Mode 4 (DHT22 Sensor):** Theo dõi Nhiệt độ (°C) và Độ ẩm (%) môi trường xung quanh kèm cảnh báo vượt ngưỡng.
+*   **Mode 5 (MAX30102 Sensor):** Đo và hiển thị nhịp tim (BPM) theo thời gian thực với thuật toán lọc nhiễu.
+
+---
+
+## ⚙️ Kiến trúc phần mềm & FreeRTOS
+
+Hệ thống được tối ưu hóa hiệu năng bằng cách phân chia tác vụ trên 2 nhân (Dual-core) của ESP32:
+*   **Core 1 (Tác vụ thời gian thực & Cảm biến):** Xử lý vòng lặp đọc MAX30102 (mỗi 20ms), đọc DHT22 (mỗi 2s), cập nhật giao diện LCD và tính toán logic Timer/Alarm.
+*   **Core 0 (Tác vụ mạng):** Duy trì Wi-Fi, chạy HTTP Web Server và xử lý kết nối WebSockets bất đồng bộ (Asynchronous) => **Đảm bảo truyền dữ liệu lên Web liên tục mà không làm giật lag hay sai lệch cảm biến nhịp tim ở Core 1.**
+
+---
+
+## 🚀 Hướng dẫn cài đặt & Khởi chạy
+
+### 1. Cài đặt thư viện (PlatformIO)
+Đảm bảo file `platformio.ini` của bạn có đầy đủ các dependencies sau:
+```ini
+lib_deps =
+    adafruit/DHT sensor library
+    adafruit/Adafruit Unified Sensor
+    sparkfun/SparkFun MAX3010x Pulse and Proximity Sensor Library
+    marcoschwartz/LiquidCrystal_I2C
+    mathieucarbou/ESPAsyncWebServer
+    mathieucarbou/AsyncTCP
+
+Mở file main.cpp, tìm hàm setup() và thay đổi tên Wi-Fi cùng Mật khẩu của bạn
+wifi.connect("Ten_WiFi_Cua_Ban", "Mat_Khau_WiFi");
+
+Cách 1: Điều khiển qua Web Dashboard từ xa (Khuyên dùng)
+Mở trình duyệt Web trên Điện thoại hoặc Máy tính (đang kết nối cùng mạng Wi-Fi với ESP32).
+
+Nhập địa chỉ IP của ESP32 vào thanh địa chỉ (Ví dụ: http://192.168.1.50). Giao diện Dark Mode Dashboard sẽ xuất hiện.
+
+Thao tác trên Web:
+
+Xem dữ liệu: Thời gian, nhiệt độ, độ ẩm và nhịp tim được cập nhật trực tiếp từng giây (Real-time).
+
+Đổi chế độ: Nhấn các nút từ [0. Xem Giờ] đến [5. Nhịp Tim], màn hình LCD trên mạch sẽ lập tức đồng bộ theo.
+
+Cài báo thức: Nhập HH:MM (ví dụ 07:30) vào ô Báo thức -> Nhấn [Đặt Báo Thức].
+
+Cài hẹn giờ: Nhập số phút (ví dụ 15) vào ô Timer -> Nhấn [Bắt đầu Timer].
+
+Bấm giờ Stopwatch: Nhấn phím [Bắt đầu / Dừng (B)] hoặc [Reset (R)].
+
+Tắt chuông: Nhấn nút đỏ nút [🔕 TẮT CHUÔNG / ALARM (S)] khi còi đang kêu.
+
+Cách 2: Điều khiển trực tiếp qua Nút bấm & Serial Monitor
+Nút bấm vật lý (Pin 33):
+
+Nhấn đơn (Click): Tắt chuông báo thức / Timer khi đang kêu.
+
+Nhấn giữ (Hold): Chuyển tiếp qua lại giữa 6 chế độ hiển thị trên LCD.
+
+Bàn phím lệnh Serial Monitor:
+M0 -> M5	Chuyển trực tiếp sang chế độ Mode 0 đến Mode 5
+s hoặc S	Tắt chuông còi báo thức / Hết giờ Timer
+c / d	Kiểm tra giờ báo thức đang cài (c) / Xóa báo thức (d)
+HH:MM	Đặt báo thức mới (Chỉ dùng khi đang ở Mode 1)
+<Số phút>	Đặt số phút đếm ngược Timer (Chỉ dùng khi đang ở Mode 2)
+b / r	Bắt đầu hoặc Dừng Stopwatch (b) / Reset về 0 (r)
