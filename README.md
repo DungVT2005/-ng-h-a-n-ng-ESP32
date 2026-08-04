@@ -87,3 +87,17 @@ c / d	Kiểm tra giờ báo thức đang cài (c) / Xóa báo thức (d)
 HH:MM	Đặt báo thức mới (Chỉ dùng khi đang ở Mode 1)
 <Số phút>	Đặt số phút đếm ngược Timer (Chỉ dùng khi đang ở Mode 2)
 b / r	Bắt đầu hoặc Dừng Stopwatch (b) / Reset về 0 (r)
+
+Cách 3: Điều khiển từ xa qua Internet bằng MQTT (Dùng mạng 4G/WAN)
+Để giám sát nhiệt độ nhà cửa và điều khiển đồng hồ từ bất cứ đâu trên thế giới:
+
+Tải ứng dụng IoT MQTT Panel (hoặc ứng dụng MQTT bất kỳ) trên điện thoại.
+
+Thêm một kết nối mới tới Broker:
+
+Broker address: broker.emqx.io
+
+Port: 1883
+
+Cấu hình các Bảng điều khiển (Panels) lắng nghe và gửi lệnh theo danh sách Topic dưới đây (Lưu ý thay YOUR_PREFIX bằng tiền tố riêng của bạn để bảo mật):
+Tên Panel trên AppLoại Panel (Widget)Chức năng (Topic)Định dạng Dữ liệu (Payload)Nhiệt độ (°C)Gauge / Line GraphLắng nghe: YOUR_PREFIX/tempSố thập phân (VD: 28.5)Độ ẩm (%)Gauge / Line GraphLắng nghe: YOUR_PREFIX/humSố thập phân (VD: 65.0)Nhịp tim (BPM)Text / GaugeLắng nghe: YOUR_PREFIX/bpmSố thập phân (VD: 75.2)Khung Nhập LệnhText InputGửi lệnh: YOUR_PREFIX/commandChuỗi lệnh (Xem bảng lệnh bên dưới)Nút Tắt ChuôngButtonGửi lệnh: YOUR_PREFIX/commandBật/Tắt gửi chữ: s
