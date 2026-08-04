@@ -11,11 +11,12 @@
 #include "Buzzer.h"
 #include "Button.h"
 #include "WebController.h"
+#include "MqttController.h"
 #include <LiquidCrystal_I2C.h>
 WiFiManager wifi; Clock clk; DHTSensor dht; MaxSensor pulse;
 BaoThuc bt; Timer tmr; Stopwatch sw; Menu menu; Buzzer bz(0);Button btn(33);
 LiquidCrystal_I2C lcd(0x27, 16, 2);
-WebController web(80);
+WebController web(80);MqttController mqtt;
 void Task_Sensor(void *p) {
     uint32_t lastDHTRead = 0;
     for(;;) {
@@ -41,6 +42,17 @@ void Task_Logic(void *p) {
         else bz.stop();
 
         vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+void Task_Network(void *p) {
+    // Khởi tạo MQTT kết nối tới Public Broker của EMQX để test 
+    mqtt.begin("broker.emqx.io", 1883, &menu, &bt, &tmr, &sw, &clk);
+    
+    for(;;) {
+        if (WiFi.status() == WL_CONNECTED) {
+            mqtt.loop(); // Duy trì kết nối MQTT
+        }
+        vTaskDelay(pdMS_TO_TICKS(10)); // Tránh ngốn CPU Core 0
     }
 }
 void Task_UI(void *p) {
@@ -124,7 +136,8 @@ void Task_UI(void *p) {
 
             //  IN RA serial
             if (uiTick >= 2) {
-                web.broadcastStatus();// THÊM DÒNG NÀY (Bắn dữ liệu lên điện thoại mỗi 1 giây):
+                web.broadcastStatus();// THÊM DÒNG NÀY (Bắn dữ liệu lên điện thoại mỗi 1 giây)
+                mqtt.broadcastStatus();
             if (alerts != "") { Serial.print("[CANH BAO] "); Serial.println(alerts); }
             switch(currentMode) {
                 case 0:  
@@ -175,10 +188,12 @@ void setup() {
     pulse.begin();
     bt.loadFromFlash();
     Serial.println("\n HE THONG DA KHOI DONG");
+    xTaskCreatePinnedToCore(Task_Network, "Network", 4096, NULL, 1, NULL, 0);
     //  Đẩy TẤT CẢ sang Core 1. Core 0 chỉ để chạy WiFi nội bộ của ESP32.
     xTaskCreatePinnedToCore(Task_Sensor, "Sensor", 4096, NULL, 2, NULL, 1);
     xTaskCreatePinnedToCore(Task_Logic,  "Logic",  4096, NULL, 3, NULL, 1);
     xTaskCreatePinnedToCore(Task_UI,     "UI",     4096, NULL, 1, NULL, 1);
+    
 }
 void loop() { 
 vTaskDelete(NULL); 
