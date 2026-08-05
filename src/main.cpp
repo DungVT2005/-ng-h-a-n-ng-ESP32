@@ -180,8 +180,6 @@ void setup() {
     delay(1500);      
     lcd.clear();
     wifi.connect("Soc", "soc102012");
-    Serial.print("\n=> WI-FI DA KET NOI! IP CUA ESP32 LA: ");
-    Serial.println(WiFi.localIP());
     web.begin(&menu, &bt, &tmr, &sw, &clk);
     clk.syncNTP();
     dht.begin();
